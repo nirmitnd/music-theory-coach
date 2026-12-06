@@ -184,6 +184,32 @@ const GENS = {
     const q = rnd(qs);
     return { prompt: q[0], ans: q[1] };
   },
+  inversion() {
+    const ivs = [["m2","M7"],["M2","m7"],["m3","M6"],["M3","m6"],["P4","P5"],["P5","P4"],["m6","M3"],["M6","m3"],["m7","M2"],["M7","m2"]];
+    const [a, b] = rnd(ivs);
+    return { prompt: `Invert ${a}. What do you get? (like M3, P5)`, ans: [b],
+             hint: ["The numbers add to 9. Perfect stays perfect, major and minor swap."] };
+  },
+  degreeName() {
+    const names = ["tonic","supertonic","mediant","subdominant","dominant","submediant","leading tone"];
+    const d = 1 + Math.floor(Math.random() * 7);
+    if (Math.random() < 0.5) return { prompt: `Which scale-degree number is the ${names[d-1]}? (1-7)`, ans: [String(d)],
+             hint: ["Tonic is 1, then count up: supertonic, mediant, subdominant, dominant, submediant, leading tone."] };
+    return { prompt: `Degree ${d}'s name?`, ans: [names[d-1]],
+             hint: ["Tonic, supertonic, mediant, subdominant, dominant, submediant, leading tone."] };
+  },
+  harmony() {
+    const qs = [["A phrase ends G7 then C. Which cadence?", ["authentic"]],
+      ["A phrase ends F then C. Which cadence?", ["plagal"]],
+      ["A phrase ends Dm then G. Which cadence?", ["half"]],
+      ["A phrase ends G then Am. Which cadence?", ["deceptive"]],
+      ["In C major, which chord is V? (letter)", ["G", "G major"]],
+      ["In C major, which chord is ii? (letter)", ["Dm", "D minor"]],
+      ["V7 in C major is G B D plus which note?", ["F"]],
+      ["In C major, what quality is the vii chord?", ["dim", "diminished"]]];
+    const q = rnd(qs);
+    return { prompt: q[0], ans: q[1] };
+  },
   intervalEar() {
     const ivs = [["m2",1],["M2",2],["m3",3],["M3",4],["P4",5],["P5",7],["m6",8],["M6",9],["m7",10],["M7",11],["P8",12]];
     const [nm, semi] = rnd(ivs);
@@ -209,7 +235,8 @@ const DIAG = [
   { id: "d3", prompt: "The C major scale is?", opts: ["C D E F G A B C", "C D E F# G A B C", "C D Eb F G A Bb C"], ans: ["C D E F G A B C"], skill: "major" },
   { id: "d4", prompt: "How many sharps in G major?", opts: ["0", "1", "2", "3"], ans: ["1"], skill: "keys" },
   { id: "d5", prompt: "C up to G is which interval?", opts: ["4th", "5th", "6th"], ans: ["5th"], skill: "intervals" },
-  { id: "d6", prompt: "6/8 has how many main beats per bar?", opts: ["6", "3", "2"], ans: ["2"], skill: "rhythm" }
+  { id: "d6", prompt: "6/8 has how many main beats per bar?", opts: ["6", "3", "2"], ans: ["2"], skill: "rhythm" },
+  { id: "d7", prompt: "The cadence V -> I is called?", opts: ["Authentic", "Plagal", "Deceptive"], ans: ["authentic"], skill: "harmony" }
 ];
 
 // ---------- session engine ----------

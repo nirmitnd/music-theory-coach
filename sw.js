@@ -1,4 +1,4 @@
-const C = "mtc-v1";
+const C = "mtc-v2";
 const ASSETS = ["./", "./index.html", "./content.js", "./engine.js", "./ui.js", "./manifest.webmanifest"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(C).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
