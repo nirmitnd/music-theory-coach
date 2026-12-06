@@ -2,8 +2,9 @@
 // Facts verified: staff clef mnemonics, half/whole steps, major scale WWHWWWH,
 // natural minor WHWWWHW, circle of 5ths, sharp/flat order, interval semitone
 // counts, triad qualities, diatonic chord qualities, note values, sargam map.
+// Top-level declarations use var so Fo's pushed content updates can override them.
 
-const SUBSKILLS = [
+var SUBSKILLS = [
 {
   id: "notes", name: "Note names & the staff", prereq: [],
   intro: "The 7 letter names, where they live on the keyboard and the staff, and your sargam bridge.",
@@ -229,8 +230,8 @@ const SUBSKILLS = [
 ];
 
 // Sargam names for black keys (Sa = C)
-const SARGAM = {"C":"Sa","D":"Re","E":"Ga","F":"Ma","G":"Pa","A":"Dha","B":"Ni",
+var SARGAM = {"C":"Sa","D":"Re","E":"Ga","F":"Ma","G":"Pa","A":"Dha","B":"Ni",
 "C#":"komal Re","Db":"komal Re","D#":"komal Ga","Eb":"komal Ga","F#":"tivra Ma",
 "G#":"komal Dha","Ab":"komal Dha","A#":"komal Ni","Bb":"komal Ni"};
 
-const CONTENT_VERSION = 2;
+var CONTENT_VERSION = 2;
